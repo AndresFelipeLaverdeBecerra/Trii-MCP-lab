@@ -1,0 +1,6 @@
+{
+  "sample": {"holdings": [
+    {"ticker":"DEMO-CO","label":"Emisor ficticio local","type":"equity","market":"CO","currency":"COP","quantity":"60","quote":{"last":"100000"}},
+    {"ticker":"DEMO-US","label":"Emisor ficticio externo","type":"equity","market":"US","currency":"USD","quantity":"10","quote":{"last":"100"}}
+  ]}
+}

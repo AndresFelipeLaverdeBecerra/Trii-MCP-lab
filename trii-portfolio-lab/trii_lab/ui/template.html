@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Portfolio Lab · Escenarios COP / USD</title>
+<style>@@style.css@@</style>
+</head>
+<body>
+<header><div class="wrap brand"><div class="word"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M0 28V13L7 9V28ZM11 28V5L18 1V28ZM22 28V17L29 13V28Z" fill="currentColor"/></svg>Portfolio Lab</div>
+<div class="actions"><span id="mode"></span><button id="print" type="button">Imprimir</button></div></div></header>
+<main class="wrap">
+<noscript>Abre el archivo con JavaScript habilitado en un navegador de escritorio.</noscript>
+<div class="intro"><div><span class="over">TRII / LABORATORIO INDEPENDIENTE</span><h1>Mi portafolio</h1></div><div id="date"></div></div>
+<section class="grid">
+<article class="summary">
+<div class="over">VALOR AL CORTE · COP</div><strong id="total"></strong>
+<div id="meta"></div>
+<div id="band" aria-hidden="true"></div><div id="buckets"></div>
+<div class="kpis"><div>En dólares<b id="usd"></b></div><div>Tres mayores posiciones<b id="top"></b></div><div>Efectivo en COP¹<b id="cash"></b></div></div>
+</article>
+<article class="controls">
+<div class="row"><h2>Simular un escenario</h2><button id="reset" type="button">Restablecer</button></div>
+<div class="presets"><button data-preset="fall">Caída conjunta</button><button data-preset="usd">Dólar al alza</button><button data-preset="mixed">Mercados mixtos</button></div>
+<div id="sliders"></div>
+<div class="result" aria-live="polite"><div>Valor simulado en COP<b id="after"></b></div><div id="change"></div></div>
+</article>
+</section>
+<section class="attribution"><h2>Origen del cambio</h2><div id="effects"></div></section>
+<section class="positions">
+<div class="row"><h2>Posiciones <span id="n"></span></h2>
+<label>Vista <select id="filter"><option value="all">Todas</option><option value="USD">En USD</option><option value="COP">En COP</option><option value="equity">Acciones</option><option value="cash">Efectivo</option><option value="fund">Fondos</option></select></label></div>
+<div class="scroll"><table><thead><tr><th>Activo</th><th>Cantidad</th><th>Precio unitario</th><th>Peso al corte</th><th>Valor COP</th><th>Simulado COP</th><th>Cambio COP</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p>La vista filtra filas. Los porcentajes y totales siempre representan la cartera completa.</p></section>
+<details><summary>Método y límites</summary>
+<p>El valor por posición es la cantidad multiplicada por el precio. Si está en USD se convierte a COP con la tasa del corte. Primero varía el precio de las acciones por mercado. Después varía la tasa USD/COP sobre todas las posiciones en USD. El efecto conjunto se atribuye al dólar. Una subida del dólar significa más pesos por dólar.</p>
+<p>Los fondos y el efectivo mantienen su precio en la moneda de origen. ¹ El efectivo incluye caja en ambas monedas, expresada en pesos. La exposición en USD mide la moneda de cotización. Las tres mayores posiciones incluyen caja y fondos. Cada fila representa una posición, sin abrir los fondos por emisor.</p>
+<p>Los cálculos usan los valores completos y redondean solo al mostrar. El ejercicio excluye comisiones, impuestos, dividendos y movimientos futuros. No estima rentabilidad histórica ni probabilidad de pérdida.</p></details>
+<footer><span>Portfolio Lab · v0.1.0</span><span>Informe local · Sin conexión a mercados ni envío de órdenes</span></footer>
+</main>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>@@engine.js@@</script>
+<script>@@app.js@@</script>
+</body></html>

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Portfolio Lab · Escenarios COP / USD</title>
+<style>:root{--ink:#102e33;--muted:#586d73;--green:#006e59;--border:#dce5e3;--paper:#f4f7f6;--co:#8de4b1;--us:#8abff2;--fund:#ffce84;--cash:#d2c4ef;--bad:#b4412d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:92%;max-width:1170px;margin:auto}
+header{border-bottom:1px solid var(--border);background:white}
+.brand,.row,.intro,.actions,.word,.presets,footer,.result{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{min-height:68px;padding:12px 0}
+.word{font-weight:750;font-size:20px;letter-spacing:-.7px}.word svg,.over,summary{color:var(--green)}
+#mode{font-weight:650;color:var(--green);background:#e4f6ec;padding:5px 11px;font-size:13px;border-radius:5px}
+button,select{font:inherit;font-size:13px;color:var(--ink);background:white;border:1px solid #cddbd8;border-radius:7px;padding:7px 11px;cursor:pointer}
+button:hover,button[aria-pressed=true]{border-color:var(--green);color:var(--green);background:#effaf5}
+:focus-visible{outline:3px solid #3998cc;outline-offset:3px}
+.intro{margin:30px 0 21px;align-items:end}
+h1,h2,p{margin:0}h1{font:normal clamp(36px,4vw,47px)/1.15 Georgia,serif;letter-spacing:-1.5px;margin-top:4px}
+h2{font-size:18px;letter-spacing:-.45px;line-height:1.3}
+.over{font:600 11px/1.4 ui-monospace,Consolas,monospace;letter-spacing:1.25px}
+#date,label,footer,details p,.positions p{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:1.03fr 1fr;gap:18px}
+article,.positions,.attribution{background:white;border:1px solid var(--border);border-radius:16px;padding:24px;min-width:0}
+.summary{display:flex;flex-direction:column;background:#103638;color:#c5dcd8;padding:30px;border:0}
+.summary .over{color:var(--co)}#total{color:white;font-size:clamp(26px,3vw,44px);letter-spacing:-1.6px;line-height:1.2;margin:11px 0 6px;overflow-wrap:anywhere}
+#band{display:flex;height:16px;gap:3px;margin:31px 0 20px;border-radius:4px;overflow:hidden}
+#band i{display:block}
+#buckets{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px;font-size:14px;margin-bottom:25px}
+#buckets div{display:flex;align-items:center;gap:7px}
+#buckets b{color:white;margin-left:auto}#buckets i{width:9px;height:9px;border-radius:50%;flex:none}
+.kpis{margin-top:auto;border-top:1px solid #3a5e60;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:18px}
+.kpis div,#meta,.result,.effect{font-size:13px}
+.kpis b,.result b,.effect b{display:block;color:white;font-size:18px;margin-top:4px}
+.presets{justify-content:start;gap:6px;margin:16px 0 19px}
+.presets button{padding:6px 10px}
+.slider{margin:9px 0}.slider label{font-size:14px;color:var(--ink);font-weight:500}
+input[type=range]{width:100%;height:10px;accent-color:var(--green);margin:5px 0;cursor:pointer}
+output{font-weight:750}
+.result{border-top:1px solid var(--border);margin-top:15px;padding-top:14px;color:var(--muted)}
+.result b{font-size:23px;color:var(--ink);margin:0}
+#change{font-size:15px;font-weight:700;text-align:right}
+.pos{color:var(--green)}.neg{color:var(--bad)}
+.attribution,.positions{margin-top:18px}
+.attribution{display:grid;align-items:center;grid-template-columns:1fr 3fr;gap:15px}
+#effects{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.effect{border-left:2px solid var(--border);padding-left:16px;color:var(--muted)}
+.effect b{color:var(--ink);font-size:16px}.effect .neg{color:var(--bad)}.effect .pos{color:var(--green)}
+#n{font-size:13px;color:var(--muted);font-weight:500}
+.scroll{overflow:auto;margin:16px 0}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;font-size:14px}
+th,td{padding:12px 11px;border-bottom:1px solid var(--border)}
+th{font-size:12px;font-weight:600;color:var(--muted);background:var(--paper)}
+th:first-child,td:first-child{text-align:left}
+td small{display:block;color:var(--muted);font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+td:first-child{font-weight:700}td small{font-weight:400}
+details{margin:22px 4px}summary{cursor:pointer;font-weight:600}details p{max-width:870px;margin-top:9px}
+footer{border-top:1px solid var(--border);padding:20px 0 32px}
+@media(max-width:960px){.grid{grid-template-columns:1fr}.attribution{grid-template-columns:1fr}}
+@media(max-width:590px){.wrap{width:94%}article,.attribution,.positions,.summary{padding:18px}.word{font-size:17px}#print{display:none}.intro{margin-top:20px}#buckets{grid-template-columns:1fr}#effects{grid-template-columns:1fr}.effect{display:flex;align-items:center;justify-content:space-between}.effect b{margin:0;font-size:14px}#mode{font-size:11px}.kpis b{font-size:16px}.presets button{font-size:12px;padding:6px}.result b{font-size:20px}}
+@page{size:A4 landscape;margin:10mm}
+@media print{*{print-color-adjust:exact}body{background:white}.wrap{width:100%}button,input,.presets,select,.positions label{display:none}.grid{grid-template-columns:1fr 1fr}article,.positions,.summary,.attribution{padding:14px}.scroll{overflow:visible}table{font-size:11px}td,th{padding:5px}tr,article,.attribution{break-inside:avoid}.positions{break-before:page}.brand{min-height:0}.attribution{grid-template-columns:1fr 3fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap brand"><div class="word"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M0 28V13L7 9V28ZM11 28V5L18 1V28ZM22 28V17L29 13V28Z" fill="currentColor"/></svg>Portfolio Lab</div>
+<div class="actions"><span id="mode"></span><button id="print" type="button">Imprimir</button></div></div></header>
+<main class="wrap">
+<noscript>Abre el archivo con JavaScript habilitado en un navegador de escritorio.</noscript>
+<div class="intro"><div><span class="over">TRII / LABORATORIO INDEPENDIENTE</span><h1>Mi portafolio</h1></div><div id="date"></div></div>
+<section class="grid">
+<article class="summary">
+<div class="over">VALOR AL CORTE · COP</div><strong id="total"></strong>
+<div id="meta"></div>
+<div id="band" aria-hidden="true"></div><div id="buckets"></div>
+<div class="kpis"><div>En dólares<b id="usd"></b></div><div>Tres mayores posiciones<b id="top"></b></div><div>Efectivo en COP¹<b id="cash"></b></div></div>
+</article>
+<article class="controls">
+<div class="row"><h2>Simular un escenario</h2><button id="reset" type="button">Restablecer</button></div>
+<div class="presets"><button data-preset="fall">Caída conjunta</button><button data-preset="usd">Dólar al alza</button><button data-preset="mixed">Mercados mixtos</button></div>
+<div id="sliders"></div>
+<div class="result" aria-live="polite"><div>Valor simulado en COP<b id="after"></b></div><div id="change"></div></div>
+</article>
+</section>
+<section class="attribution"><h2>Origen del cambio</h2><div id="effects"></div></section>
+<section class="positions">
+<div class="row"><h2>Posiciones <span id="n"></span></h2>
+<label>Vista <select id="filter"><option value="all">Todas</option><option value="USD">En USD</option><option value="COP">En COP</option><option value="equity">Acciones</option><option value="cash">Efectivo</option><option value="fund">Fondos</option></select></label></div>
+<div class="scroll"><table><thead><tr><th>Activo</th><th>Cantidad</th><th>Precio unitario</th><th>Peso al corte</th><th>Valor COP</th><th>Simulado COP</th><th>Cambio COP</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p>La vista filtra filas. Los porcentajes y totales siempre representan la cartera completa.</p></section>
+<details><summary>Método y límites</summary>
+<p>El valor por posición es la cantidad multiplicada por el precio. Si está en USD se convierte a COP con la tasa del corte. Primero varía el precio de las acciones por mercado. Después varía la tasa USD/COP sobre todas las posiciones en USD. El efecto conjunto se atribuye al dólar. Una subida del dólar significa más pesos por dólar.</p>
+<p>Los fondos y el efectivo mantienen su precio en la moneda de origen. ¹ El efectivo incluye caja en ambas monedas, expresada en pesos. La exposición en USD mide la moneda de cotización. Las tres mayores posiciones incluyen caja y fondos. Cada fila representa una posición, sin abrir los fondos por emisor.</p>
+<p>Los cálculos usan los valores completos y redondean solo al mostrar. El ejercicio excluye comisiones, impuestos, dividendos y movimientos futuros. No estima rentabilidad histórica ni probabilidad de pérdida.</p></details>
+<footer><span>Portfolio Lab · v0.1.0</span><span>Informe local · Sin conexión a mercados ni envío de órdenes</span></footer>
+</main>
+<script type="application/json" id="data">{"as_of": "2026-01-12T16:00:00-05:00", "usd_cop": "4000", "positions": [{"symbol": "NVAL", "name": "Nueva Valle", "kind": "equity", "market": "CO", "currency": "COP", "units": "180", "price": "21000"}, {"symbol": "HORIZ", "name": "Horizonte Solar", "kind": "equity", "market": "US", "currency": "USD", "units": "7.5", "price": "108"}, {"symbol": "BRSA", "name": "Brisa Log\u00edstica", "kind": "equity", "market": "CO", "currency": "COP", "units": "140", "price": "17500"}, {"symbol": "ONDA", "name": "Onda Systems", "kind": "equity", "market": "US", "currency": "USD", "units": "5", "price": "105"}, {"symbol": "F-01", "name": "Fondo Aurora", "kind": "fund", "market": "CO", "currency": "COP", "units": "100", "price": "12500"}, {"symbol": "ALBA", "name": "Alba Robotics", "kind": "equity", "market": "US", "currency": "USD", "units": "8", "price": "35"}, {"symbol": "COP", "name": "Caja en pesos", "kind": "cash", "market": "CO", "currency": "COP", "units": "900000", "price": "1"}, {"symbol": "USD", "name": "Caja en d\u00f3lares", "kind": "cash", "market": "US", "currency": "USD", "units": "90", "price": "1"}], "source": "demo"}</script>
+<script>"use strict";
+// Pure functions shared by the static report and Node tests. All monetary totals in COP.
+function compute(data, shocks) {
+  const rate = Number(data.usd_cop);
+  const effects = {CO: 0, US: 0, fx: 0};
+  const rows = data.positions.map(p => {
+    const base = Number(p.price) * Number(p.units) * (p.currency === "USD" ? rate : 1);
+    const delta = p.kind === "equity" ? base * shocks[p.market] / 100 : 0;
+    const exchange = p.currency === "USD" ? (base + delta) * shocks.fx / 100 : 0;
+    effects[p.market] += delta;
+    effects.fx += exchange;
+    return {...p, base, after: base + delta + exchange, change: delta + exchange};
+  }).sort((a,b) => b.base - a.base);
+  const sum = (key, list = rows) => list.reduce((s,r) => s + r[key], 0);
+  const base = sum("base"), after = sum("after");
+  const buckets = [
+    ["CO", "Acciones CO", p => p.kind === "equity" && p.market === "CO"],
+    ["US", "Acciones EE. UU.", p => p.kind === "equity" && p.market === "US"],
+    ["fund", "Fondos", p => p.kind === "fund"],
+    ["cash", "Efectivo", p => p.kind === "cash"]
+  ].map(([key, label, filter]) => ({key, label, value: sum("base", rows.filter(filter))}));
+  return {rows, base, after, effects, buckets,
+    usd: sum("base", rows.filter(p=>p.currency==="USD")) / base,
+    top3: sum("base", rows.slice(0,3)) / base};
+}
+if (typeof module !== "undefined") module.exports = {compute};
+</script>
+<script>"use strict";
+const el = id => document.getElementById(id);
+const data = JSON.parse(el("data").textContent);
+const fmt = digits => new Intl.NumberFormat("es-CO",{maximumFractionDigits:digits});
+const integer=fmt(0), small=fmt(2), precise=fmt(12);
+const money = x => "$ " + integer.format(Math.round(Math.abs(x)));
+const sign = x => x>0?"+":x<0?"−":"";
+const signed = x => (Math.abs(x)>=0.5?sign(x):"") + money(x);
+const pct = fraction => small.format(100*fraction) + " %";
+const tone = v => Math.abs(v)<0.5?"":v>0?"pos":"neg";
+const presets = {fall:[-10,-15,-10],usd:[0,0,10],mixed:[5,-8,4]};
+const keys = ["CO","US","fx"];
+const labels = ["Acciones de Colombia","Acciones de EE. UU.","Dólar (USD/COP)"];
+const colors = {CO:"var(--co)",US:"var(--us)",cash:"var(--cash)",fund:"var(--fund)"};
+function add(parent, tag, value, css) {
+  const node=document.createElement(tag);
+  if(value!==undefined) node.textContent=value;
+  if(css) node.className=css;
+  parent.append(node);
+  return node;
+}
+el("mode").textContent=({demo:"Demo · Datos ficticios",fixture:"Prueba · Datos ficticios",csv:"CSV · Datos privados",mcp:"MCP · Datos privados"})[data.source];
+el("date").textContent="Corte  "+data.as_of.slice(0,10)+" · "+data.as_of.slice(11,16)+" (UTC"+data.as_of.slice(-6)+")";
+keys.forEach((key,i)=>{
+  const div=add(el("sliders"),"div",undefined,"slider");
+  const row=add(div,"div",undefined,"row");
+  const label=add(row,"label",labels[i]);label.htmlFor=key;
+  const out=add(row,"output");out.id=key+"Value";out.setAttribute("for",key);
+  const input=add(div,"input");
+  Object.assign(input,{type:"range",min:"-50",max:"50",step:"1",id:key,value:"0"});
+  input.addEventListener("input",update);
+});
+const initial=compute(data,{CO:0,US:0,fx:0});
+el("total").textContent=money(initial.base);
+el("meta").textContent=initial.rows.length+" posiciones  ·  1 USD = "+precise.format(data.usd_cop)+" COP";
+el("usd").textContent=pct(initial.usd);
+el("top").textContent=pct(initial.top3);
+el("cash").textContent=money(initial.buckets.find(b=>b.key==="cash").value);
+for (const b of initial.buckets) {
+  if(b.value>0) {
+    const bar=add(el("band"),"i");bar.style.flexGrow=b.value/initial.base;bar.style.background=colors[b.key];
+  }
+  const row=add(el("buckets"),"div");
+  add(row,"i").style.background=colors[b.key];
+  add(row,"span",b.label);add(row,"b",pct(b.value/initial.base));
+}
+function update() {
+  const shocks={};
+  keys.forEach(k=>{
+    shocks[k]=Number(el(k).value);
+    el(k+"Value").textContent=sign(shocks[k])+Math.abs(shocks[k])+" %";
+  });
+  document.querySelectorAll("[data-preset]").forEach(button=>{
+    button.setAttribute("aria-pressed",String(keys.every((k,i)=>shocks[k]===presets[button.dataset.preset][i])));
+  });
+  const result=compute(data,shocks);
+  const delta=result.after-result.base;
+  el("after").textContent=money(result.after);
+  el("change").textContent=signed(delta)+"  ("+pct(delta/result.base)+")";
+  el("change").className=tone(delta);
+  el("effects").replaceChildren();
+  keys.forEach((k,i)=>{
+    const card=add(el("effects"),"div",labels[i],"effect");
+    add(card,"b",signed(result.effects[k]),tone(result.effects[k]));
+  });
+  const filter=el("filter").value;
+  const rows=result.rows.filter(p=>["all",p.kind,p.currency].includes(filter));
+  el("n").textContent=rows.length+" / "+result.rows.length;
+  const tbody=el("rows");tbody.replaceChildren();
+  if (!rows.length) add(add(tbody,"tr"),"td","Sin posiciones en esta vista.").colSpan=7;
+  for(const p of rows){
+    const row=add(tbody,"tr");
+    const name=add(row,"td",p.symbol);
+    add(name,"small",p.name+" · "+p.market);
+    add(row,"td",precise.format(p.units));
+    add(row,"td",p.currency+" "+precise.format(p.price));
+    add(row,"td",pct(p.base/result.base));
+    add(row,"td",money(p.base));
+    add(row,"td",money(p.after));
+    add(row,"td",signed(p.change),tone(p.change));
+  }
+}
+function apply(values) { keys.forEach((k,i)=>{el(k).value=String(values[i]);});update(); }
+el("filter").addEventListener("change",update);
+el("reset").addEventListener("click",()=>apply([0,0,0]));
+el("print").addEventListener("click",()=>window.print());
+document.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>apply(presets[b.dataset.preset])));
+update();
+</script>
+</body></html>

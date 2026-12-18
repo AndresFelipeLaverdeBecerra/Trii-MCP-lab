@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1110" height="330" viewBox="0 0 1110 330" role="img" aria-labelledby="title desc">
+  <title id="title">Escenario de caída conjunta sobre una cartera ficticia</title>
+  <desc id="desc">La cartera cae de 15.200.000 a 13.022.900 pesos. El mayor efecto proviene de las acciones de Estados Unidos.</desc>
+  <rect width="1110" height="330" rx="18" fill="#0e3236"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#effaf8">
+    <path d="M39 60V44L46 40V60ZM50 60V35L57 31V60ZM61 60V49L68 45V60Z" fill="#a2e6bf"/>
+    <text x="82" y="56" font-size="22" font-weight="700">Portfolio Lab</text>
+    <text x="1068" y="54" font-size="14" fill="#a2e6bf" letter-spacing="2" text-anchor="end">ESCENARIO FICTICIO  /  COP</text>
+    <path d="M39 80H1068" stroke="#38585b"/>
+    <text x="39" y="117" font-size="15" fill="#c9dcdb">Valor al corte</text>
+    <text x="39" y="161" font-size="41" font-weight="700">$ 15.200.000</text>
+    <text x="39" y="209" font-size="15" fill="#c9dcdb">Valor simulado</text>
+    <text x="39" y="253" font-size="41" font-weight="700">$ 13.022.900</text>
+    <text x="39" y="293" font-size="18" fill="#ffc29e">−14,32 %  ·  −$ 2.177.100</text>
+    <text x="425" y="118" font-size="17" font-weight="700">Origen de la variación</text>
+    <g font-size="15" fill="#e1edeb">
+      <text x="425" y="161">Colombia (−10 %)</text>
+      <text x="425" y="204">EE. UU. (−15 %)</text>
+      <text x="425" y="247">USD/COP (−10 %)</text>
+    </g>
+    <rect x="608" y="146" width="203" height="17" rx="4" fill="#8de4b1"/>
+    <rect x="608" y="189" width="316" height="17" rx="4" fill="#8abff2"/>
+    <rect x="608" y="232" width="191" height="17" rx="4" fill="#ffce84"/>
+    <g text-anchor="end" font-size="17" font-weight="700">
+      <text x="1068" y="161">−$ 623.000</text>
+      <text x="1068" y="204">−$ 969.000</text>
+      <text x="1068" y="247">−$ 585.100</text>
+    </g>
+    <text x="425" y="293" font-size="14" fill="#bdd0cf">El efecto del dólar se calcula después del cambio en los precios.</text>
+  </g>
+</svg>

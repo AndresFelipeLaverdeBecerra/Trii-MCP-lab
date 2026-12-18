@@ -1,0 +1,9 @@
+{
+  "tool": "example_portfolio",
+  "fingerprint": "SIMULATED_ONLY",
+  "rows": "sample.holdings",
+  "fields": {
+    "symbol": "ticker", "name": "label", "kind": "type",
+    "market": "market", "currency": "currency", "units": "quantity", "price": "quote.last"
+  }
+}

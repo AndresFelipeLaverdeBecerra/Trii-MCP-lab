@@ -1,0 +1,9 @@
+symbol,name,kind,market,currency,units,price
+NVAL,Nueva Valle,equity,CO,COP,180,21000
+HORIZ,Horizonte Solar,equity,US,USD,7.5,108
+BRSA,Brisa Logística,equity,CO,COP,140,17500
+ONDA,Onda Systems,equity,US,USD,5,105
+F-01,Fondo Aurora,fund,CO,COP,100,12500
+ALBA,Alba Robotics,equity,US,USD,8,35
+COP,Caja en pesos,cash,CO,COP,900000,1
+USD,Caja en dólares,cash,US,USD,90,1
